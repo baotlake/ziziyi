@@ -16,12 +16,16 @@
     "./svgr": {
       "import": "./dist/svgr.mjs",
       "require": "./dist/svgr.js"
+    },
+    "./extension": {
+      "import": "./dist/extension.mjs",
+      "require": "./dist/extension.js"
     }
   },
   "sideEffects": false,
   "scripts": {
-    "build": "tsup src/index.ts src/svgr.ts --format cjs,esm --dts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsup src/index.ts src/svgr.ts src/extension.ts --format cjs,esm --dts",
+    "test": "vitest run --root ../.. --project @ziziyi/toolchain"
   },
   "keywords": [
     "toolchain",
@@ -36,5 +40,19 @@
     "email": "33485493+baotlake@users.noreply.github.com",
     "url": "https://github.com/baotlake"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "archiver": "^7.0.1"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/archiver": "^7.0.0"
+  }
 }
